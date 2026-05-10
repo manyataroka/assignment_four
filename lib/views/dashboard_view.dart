@@ -1,38 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:second_app/views/arithmetic_view.dart';
-import 'package:second_app/views/si_view.dart';
+import 'employee_view.dart';
+import 'gridview.dart';
 
-// navigator : source -> destination
-// named route
-// go router
 class DashboardView extends StatelessWidget {
   const DashboardView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final buttonStyle = ElevatedButton.styleFrom(
+      backgroundColor: Colors.orange.shade700,
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      padding: const EdgeInsets.symmetric(vertical: 16),
+    );
+
     return Scaffold(
-      body: SafeArea(
+      backgroundColor: Colors.orange.shade50,
+      appBar: AppBar(
+        title: const Text("Dashboard"),
+        backgroundColor: Colors.orange.shade700,
+        foregroundColor: Colors.white,
+        elevation: 2,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ElevatedButton(
+              style: buttonStyle,
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ArithmeticView()),
+                  MaterialPageRoute(builder: (_) => const EmployeeView()),
                 );
               },
-              child: Text('Arithmetic View'),
+              child: const Text("Employee Screen"),
             ),
-            ElevatedButton(onPressed: () {}, child: Text('Area Of Circle ')),
+            const SizedBox(height: 20),
             ElevatedButton(
+              style: buttonStyle,
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => SiView()),
+                  MaterialPageRoute(builder: (_) => const GridViewScreen()),
                 );
               },
-              child: Text('Simple Interest View'),
+              child: const Text("Grid View Screen"),
             ),
           ],
         ),
